@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>C-Logic Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-bracket">{</span>
+      <span class="logo-text">C-Logic</span>
+      <span class="logo-accent">Visualizer</span>
+      <span class="logo-bracket">}</span>
+    </div>
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="sorting">
+        <span class="tab-icon">⬛</span> Sorting Lab
+      </button>
+      <button class="tab-btn" data-tab="pointer">
+        <span class="tab-icon">→</span> Pointer Sandbox
+      </button>
+    </nav>
+    <div class="header-badge">Interactive C Learning</div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ==================== SORTING TAB ==================== -->
+    <section class="tab-panel active" id="tab-sorting">
+
+      <!-- Algorithm selector -->
+      <div class="algo-selector">
+        <button class="algo-btn active" data-algo="bubble">Bubble Sort</button>
+        <button class="algo-btn" data-algo="selection">Selection Sort</button>
+      </div>
+
+      <!-- Controls bar -->
+      <div class="controls-bar glass-card">
+        <div class="control-group">
+          <label>Array Size</label>
+          <input type="range" id="array-size" min="5" max="20" value="10" />
+          <span id="size-display">10</span>
+        </div>
+        <div class="control-group">
+          <label>Speed</label>
+          <input type="range" id="speed-slider" min="1" max="10" value="5" />
+          <span id="speed-display">5</span>
+        </div>
+        <div class="btn-group">
+          <button class="ctrl-btn primary" id="btn-generate">New Array</button>
+          <button class="ctrl-btn accent" id="btn-auto">▶ Auto Run</button>
+          <button class="ctrl-btn" id="btn-step">Step →</button>
+          <button class="ctrl-btn danger" id="btn-reset">↺ Reset</button>
+        </div>
+        <div class="stat-pill" id="sort-stats">
+          Comparisons: <span id="stat-comp">0</span> &nbsp;|&nbsp; Swaps: <span id="stat-swap">0</span>
+        </div>
+      </div>
+
+      <!-- Side-by-side layout -->
+      <div class="split-view">
+
+        <!-- LEFT: Code Panel -->
+        <div class="glass-card code-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title" id="code-title">bubble_sort.c</span>
+          </div>
+          <pre class="code-block" id="code-block">
+<code id="code-lines"></code>
+          </pre>
+          <div class="code-legend">
+            <span class="legend-item"><span class="legend-dot active-line"></span>Active Line</span>
+            <span class="legend-item"><span class="legend-dot compare-line"></span>Comparing</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Visualization Panel -->
+        <div class="glass-card viz-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title">Array Visualization</span>
+          </div>
+
+          <!-- Bar chart -->
+          <div class="bars-container" id="bars-container"></div>
+
+          <!-- Array indices -->
+          <div class="indices-row" id="indices-row"></div>
+
+          <!-- Legend -->
+          <div class="viz-legend">
+            <span class="legend-item"><span class="bar-swatch default"></span>Unsorted</span>
+            <span class="legend-item"><span class="bar-swatch comparing"></span>Comparing</span>
+            <span class="legend-item"><span class="bar-swatch swapping"></span>Swapping</span>
+            <span class="legend-item"><span class="bar-swatch sorted"></span>Sorted</span>
+          </div>
+
+          <!-- Status message -->
+          <div class="status-msg" id="status-msg">Generate an array to begin.</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== POINTER TAB ==================== -->
+    <section class="tab-panel" id="tab-pointer">
+
+      <div class="split-view">
+
+        <!-- LEFT: Code Panel -->
+        <div class="glass-card code-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title">pointer_demo.c</span>
+          </div>
+          <pre class="code-block">
+<code id="ptr-code-lines"></code>
+          </pre>
+          <div class="code-legend">
+            <span class="legend-item"><span class="legend-dot active-line"></span>Active Line</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Pointer Visualization -->
+        <div class="glass-card viz-panel pointer-viz-panel">
+          <div class="panel-header">
+            <span class="panel-dot red"></span>
+            <span class="panel-dot yellow"></span>
+            <span class="panel-dot green"></span>
+            <span class="panel-title">Memory Visualization</span>
+          </div>
+
+          <!-- Memory grid -->
+          <div class="memory-arena" id="memory-arena">
+
+            <div class="memory-section">
+              <div class="section-label">Variables</div>
+              <div class="mem-cells" id="var-cells">
+                <div class="mem-cell var-cell" id="cell-a">
+                  <div class="cell-name">int a</div>
+                  <div class="cell-value" id="val-a">10</div>
+                  <div class="cell-addr">0x1000</div>
+                </div>
+                <div class="mem-cell var-cell" id="cell-b">
+                  <div class="cell-name">int b</div>
+                  <div class="cell-value" id="val-b">20</div>
+                  <div class="cell-addr">0x1004</div>
+                </div>
+                <div class="mem-cell var-cell" id="cell-c">
+                  <div class="cell-name">int c</div>
+                  <div class="cell-value" id="val-c">30</div>
+                  <div class="cell-addr">0x1008</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="memory-section pointer-section">
+              <div class="section-label">Pointer</div>
+              <div class="mem-cells" id="ptr-cells">
+                <div class="mem-cell ptr-cell" id="cell-ptr">
+                  <div class="cell-name">int *ptr</div>
+                  <div class="cell-value" id="val-ptr">0x1000</div>
+                  <div class="cell-addr">0x2000</div>
+                  <div class="deref-badge">*ptr = <span id="deref-val">10</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SVG Arrow canvas -->
+          <svg class="arrow-svg" id="arrow-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="var(--cyan)" />
+              </marker>
+            </defs>
+            <path id="ptr-arrow" d="" stroke="var(--cyan)" stroke-width="2.5"
+                  fill="none" marker-end="url(#arrowhead)"
+                  stroke-dasharray="6,3" />
+          </svg>
+
+          <!-- Pointer controls -->
+          <div class="ptr-controls">
+            <div class="ptr-control-label">Point <strong>ptr</strong> to:</div>
+            <div class="ptr-btn-row">
+              <button class="ptr-target-btn active" data-target="a" data-addr="0x1000">
+                &amp;a <span>0x1000</span>
+              </button>
+              <button class="ptr-target-btn" data-target="b" data-addr="0x1004">
+                &amp;b <span>0x1004</span>
+              </button>
+              <button class="ptr-target-btn" data-target="c" data-addr="0x1008">
+                &amp;c <span>0x1008</span>
+              </button>
+            </div>
+            <div class="deref-explainer" id="deref-explainer">
+              <span class="cyan">ptr</span> = <span id="ex-addr">0x1000</span> → 
+              <span class="cyan">*ptr</span> = <span id="ex-val">10</span>
+              &nbsp;(dereferencing gives the value at that address)
+            </div>
+          </div>
+
+          <!-- Step walkthrough -->
+          <div class="ptr-steps-panel">
+            <div class="steps-header">Step-by-Step Walkthrough</div>
+            <div class="ptr-step-btns">
+              <button class="ctrl-btn primary" id="ptr-step-btn">Next Step →</button>
+              <button class="ctrl-btn" id="ptr-reset-btn">↺ Restart</button>
+            </div>
+            <div class="ptr-step-desc" id="ptr-step-desc">
+              Press "Next Step" to walk through pointer concepts.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span>C-Logic Visualizer &mdash; Built for CS Students</span>
+    <span class="footer-note">| © 2026 Kenja Han rai | All Rights Reserved</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
